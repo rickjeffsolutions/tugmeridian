@@ -1,0 +1,97 @@
+# tugmeridian .gitignore
+# Leonie added half of this, I added the other half, nobody reviewed it — typical
+
+# ---- secrets / credentials ----
+.env
+.env.*
+!.env.example
+config/secrets.yml
+config/secrets.*.yml
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service_account.json
+
+# tide API keys and stuff — TODO: move all of this to vault, CR-2291
+config/tide_api.json
+tide_credentials.ini
+.tiderc
+
+# ---- tide cache / data dumps ----
+tide_cache/
+*.tidecache
+*.tidebin
+cache/raw_tides/
+data/tide_snapshots/
+# these get HUGE, Pieter learned this the hard way on 14 feb
+tidal_dump_*.bin
+tidal_dump_*.json
+
+# ---- compiled / build output ----
+dist/
+build/
+bin/
+*.exe
+*.out
+*.o
+*.a
+*.so
+*.dylib
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+*.egg
+.eggs/
+
+# ---- the spreadsheets. you know the ones. ----
+# 'we'll clean these up after the Rotterdam demo' — 2024년 1월. sure we will.
+dispatch_legacy.csv
+crew_schedule_OLD.csv
+port_assignments_FINAL_v3.csv
+# 진심으로 지우고 싶다 but Leonie says finance still opens these sometimes
+*.csv.bak
+# ok fine keep the bak files too I guess
+
+# ---- IDE / editor ----
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# ---- logs ----
+logs/
+*.log
+*.log.*
+dispatch.log
+scheduler_debug.log
+# do not commit the crash logs from the 23 march incident, JIRA-8827
+crash_*.log
+
+# ---- test artifacts ----
+coverage/
+.coverage
+*.cover
+htmlcov/
+.pytest_cache/
+test_output/
+fixtures/tmp/
+
+# ---- misc ----
+*.tmp
+*.bak
+*.orig
+tmp/
+.temp/
+node_modules/
+vendor/
